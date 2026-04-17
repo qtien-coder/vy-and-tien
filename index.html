@@ -3,9 +3,11 @@
     <head>
         <meta charset="utf-8" />
         <title>Protected Page</title>
+        
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+        
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <!-- do not cache this page -->
         <meta http-equiv="cache-control" content="max-age=0" />
         <meta http-equiv="cache-control" content="no-cache" />
         <meta http-equiv="expires" content="0" />
@@ -592,17 +594,17 @@ const decode = codec.init(cryptoEngine).decode;
  * Initialize the staticrypt module, that exposes functions callbable by the password_template.
  *
  * @param {{
- *  staticryptEncryptedMsgUniqueVariableName: string,
- *  isRememberEnabled: boolean,
- *  rememberDurationInDays: number,
- *  staticryptSaltUniqueVariableName: string,
+ * staticryptEncryptedMsgUniqueVariableName: string,
+ * isRememberEnabled: boolean,
+ * rememberDurationInDays: number,
+ * staticryptSaltUniqueVariableName: string,
  * }} staticryptConfig - object of data that is stored on the password_template at encryption time.
  *
  * @param {{
- *  rememberExpirationKey: string,
- *  rememberPassphraseKey: string,
- *  replaceHtmlCallback: function,
- *  clearLocalStorageCallback: function,
+ * rememberExpirationKey: string,
+ * rememberPassphraseKey: string,
+ * replaceHtmlCallback: function,
+ * clearLocalStorageCallback: function,
  * }} templateConfig - object of data that can be configured by a custom password_template.
  */
 function init(staticryptConfig, templateConfig) {
@@ -646,7 +648,7 @@ function init(staticryptConfig, templateConfig) {
      * @param {boolean} isRememberChecked
      *
      * @returns {Promise<{isSuccessful: boolean, hashedPassword?: string}>} - we return an object, so that if we want to
-     *   expose more information in the future we can do it without breaking the password_template
+     * expose more information in the future we can do it without breaking the password_template
      */
     async function handleDecryptionOfPage(password, isRememberChecked) {
         const { staticryptSaltUniqueVariableName } = staticryptConfig;
